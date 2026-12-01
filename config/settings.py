@@ -33,7 +33,7 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://clinic-appointment-management-djang.vercel.app',
+    'https://clinic-appointment-management-djang.vercel.app/',
     'https://*.vercel.app',
 ]
 
