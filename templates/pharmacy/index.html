@@ -32,11 +32,23 @@
           {% for prod in products %}
             <div class="col-md-6">
               <div class="doc-card p-3 h-100 d-flex flex-column">
-                <div class="position-relative mb-3">
+                <div class="position-relative mb-3 rounded-2 bg-light border d-flex align-items-center justify-content-between p-3" style="min-height: 112px;">
+                  <div>
+                    <span class="badge bg-white text-secondary border mb-2">{{ prod.category }}</span>
+                    <div class="small text-muted">{{ prod.unit_label }}</div>
+                  </div>
+                  <div class="rounded-circle bg-white border d-flex align-items-center justify-content-center text-primary" style="width: 54px; height: 54px; font-size: 1.4rem;">
+                    {% if prod.category == 'Devices' %}
+                      <i class="bi bi-thermometer-half"></i>
+                    {% elif prod.category == 'Vitamins' %}
+                      <i class="bi bi-sun"></i>
+                    {% else %}
+                      <i class="bi bi-capsule-pill"></i>
+                    {% endif %}
+                  </div>
                   {% if prod.badge %}
-                    <span class="badge bg-success position-absolute top-0 start-0 m-2">{{ prod.badge }}</span>
+                    <span class="badge bg-success position-absolute top-0 end-0 m-2">{{ prod.badge }}</span>
                   {% endif %}
-                  <img src="{% static prod.image_static %}" alt="{{ prod.name }}" class="img-fluid rounded-3 w-100" style="height: 170px; object-fit: contain;" />
                 </div>
                 <span class="small text-primary fw-semibold">{{ prod.category }}</span>
                 <h5 class="fs-6 fw-bold mb-1">{{ prod.name }}</h5>

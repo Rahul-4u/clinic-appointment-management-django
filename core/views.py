@@ -31,34 +31,34 @@ from .models import (
 
 
 CLINIC_FEATURES = [
-    {"title": "Operation Theater", "icon": "bi-hospital", "desc": "Modern sterile surgical suites equipped with real-time monitoring.", "image": "images/feature-ot.svg"},
-    {"title": "ICU & Emergency", "icon": "bi-heart-pulse", "desc": "24/7 intensive care units staffed by critical care specialists.", "image": "images/feature-icu.svg"},
-    {"title": "Diagnostic Laboratory", "icon": "bi-droplet-half", "desc": "Rapid blood panels, imaging, and digital lab reports in hours.", "image": "images/feature-lab.svg"},
-    {"title": "In-House Pharmacy", "icon": "bi-capsule", "desc": "Verified medicines and prescription refills ready at checkout.", "image": "images/feature-pharmacy.svg"},
-    {"title": "Telehealth Video", "icon": "bi-camera-video", "desc": "HD encrypted video consultations from the comfort of home.", "image": "images/feature-video.svg"},
-    {"title": "Private Medical Ward", "icon": "bi-building-check", "desc": "Comfortable recovery rooms with dedicated nursing support.", "image": "images/feature-ward.svg"},
+    {"title": "Outpatient Procedures", "icon": "bi-hospital", "desc": "Dedicated minor procedure suites with sterile monitoring."},
+    {"title": "Urgent Care & Triage", "icon": "bi-heart-pulse", "desc": "Same-day walk-in stabilization and acute care support."},
+    {"title": "Diagnostic Lab", "icon": "bi-droplet-half", "desc": "On-site blood panels, ECG, and digital lab reports."},
+    {"title": "On-Site Pharmacy", "icon": "bi-capsule", "desc": "Pick up prescriptions right after your visit or order online."},
+    {"title": "Video Consultations", "icon": "bi-camera-video", "desc": "Follow-up visits and prescription renewals from home."},
+    {"title": "Private Exam Rooms", "icon": "bi-building-check", "desc": "Quiet consultation rooms designed for patient privacy."},
 ]
 
 FAQ_ITEMS = [
     {
-        "q": "How do I book an appointment with a doctor on Doccure?",
-        "a": "Search by specialty, city, or doctor name on the homepage or Doctors page, open the doctor profile, click Book Appointment, choose your date and time slot, and receive an instant queue serial number.",
+        "q": "How do I book an appointment with a doctor?",
+        "a": "Search by specialty, city, or doctor name, open the doctor's profile, and click Book Slot. Choose your preferred date and time to confirm your visit.",
     },
     {
-        "q": "Can I attend a consultation online via video call?",
-        "a": "Yes. During booking you can choose either an in-person Clinic Visit or a Video Consultation with any available specialist.",
+        "q": "Can I book a video consultation instead of visiting in person?",
+        "a": "Yes. During booking, you can select Video Consultation for follow-ups, lab report reviews, or routine medical advice.",
     },
     {
-        "q": "How does the live serial queue work?",
-        "a": "Each appointment for a given doctor and date receives a sequential serial number. Both patients and doctors can monitor the active serial being served directly from their dashboards.",
+        "q": "How do clinic queue serial numbers work?",
+        "a": "Each appointment is assigned a serial number for that doctor and date so you can check the current queue status in your dashboard before arriving.",
     },
     {
-        "q": "Are doctors and clinics verified on the platform?",
-        "a": "Yes. Every listed physician includes verified medical qualifications, clinic affiliation, patient reviews, and transparent consultation fees.",
+        "q": "Are consultation fees shown upfront?",
+        "a": "Yes. Every doctor profile lists their standard visit fee clearly before you confirm your slot.",
     },
     {
-        "q": "Can I cancel or reschedule my appointment?",
-        "a": "You can cancel any pending or confirmed upcoming appointment directly from your Patient Dashboard with one click.",
+        "q": "Can I cancel or change my appointment later?",
+        "a": "Upcoming appointments can be cancelled directly from your Patient Portal in one click.",
     },
 ]
 
@@ -66,22 +66,22 @@ TESTIMONIALS = [
     {
         "name": "Sarah Jenkins",
         "city": "New York, NY",
-        "treatment": "Cardiology Consultation",
-        "quote": "Booking my cardiology checkup took less than two minutes. Seeing my live serial number in the dashboard saved me an hour of waiting at the clinic.",
+        "treatment": "Cardiology Visit",
+        "quote": "Wait time was under ten minutes. Dr. Miller walked through my ECG line by line and explained what to watch over the next few months.",
         "rating": 5,
     },
     {
         "name": "Michael Carter",
-        "city": "Austin, TX",
-        "treatment": "Orthopedic Care",
-        "quote": "The doctor profiles show exact fees, qualifications, and real patient feedback upfront. Dr. Elder explained my recovery plan clearly.",
+        "city": "Chicago, IL",
+        "treatment": "Orthopedic Consult",
+        "quote": "Knowing the exact visit fee and seeing patient reviews before booking made picking a specialist much easier.",
         "rating": 5,
     },
     {
         "name": "Nadia Rahman",
-        "city": "Chicago, IL",
-        "treatment": "Pediatric Telehealth",
-        "quote": "We used the video consultation feature late in the evening and had our digital prescription in the dashboard right after the call.",
+        "city": "Austin, TX",
+        "treatment": "Neurology Follow-Up",
+        "quote": "I booked a video follow-up for migraines and had my updated prescription notes waiting in my portal right after the call.",
         "rating": 5,
     },
 ]

@@ -43,7 +43,7 @@ class DoctorProfile(models.Model):
     )
     available_days = models.CharField(max_length=150, default="Mon - Sat")
     available_hours = models.CharField(max_length=120, default="09:00 AM - 05:00 PM")
-    avatar_static = models.CharField(max_length=120, default="images/doctor-1.svg")
+    avatar_static = models.CharField(max_length=120, default="images/doctor-1.jpg")
 
     class Meta:
         ordering = ["-is_featured", "-experience_years", "id"]
@@ -148,7 +148,7 @@ class BlogPost(models.Model):
     author_name = models.CharField(max_length=120, default="Dr. Ruby Perrin")
     excerpt = models.TextField()
     content = models.TextField()
-    image_static = models.CharField(max_length=120, default="images/blog-1.svg")
+    image_static = models.CharField(max_length=120, default="images/blog-1.jpg")
     published_at = models.DateField()
     read_minutes = models.PositiveSmallIntegerField(default=4)
 
@@ -168,7 +168,7 @@ class PharmacyProduct(models.Model):
     description = models.TextField(blank=True)
     in_stock = models.BooleanField(default=True)
     badge = models.CharField(max_length=40, blank=True)
-    image_static = models.CharField(max_length=120, default="images/pharmacy-1.svg")
+    image_static = models.CharField(max_length=120, default="images/blog-1.jpg")
 
     class Meta:
         ordering = ["id"]

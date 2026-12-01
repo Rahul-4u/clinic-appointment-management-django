@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}About Us - Doccure{% endblock %}
+{% block title %}About Us — Doccure{% endblock %}
 
 {% block content %}
 <section class="doc-page-banner">
@@ -12,37 +12,36 @@
         <li class="breadcrumb-item active">About Us</li>
       </ol>
     </nav>
-    <h1 class="h3 fw-bold mb-1">About Doccure Healthcare</h1>
-    <p class="text-muted mb-0">Connecting patients with trusted doctors, clinics, and digital care.</p>
+    <h1 class="h3 fw-bold mb-1">About Doccure</h1>
+    <p class="text-muted mb-0">Connecting patients with neighborhood clinics and specialists.</p>
   </div>
 </section>
 
 <section class="py-5">
   <div class="container">
-    <div class="row align-items-center g-5 mb-5">
+    <div class="row align-items-center g-5">
       <div class="col-lg-6">
-        <span class="doc-section-badge">Who We Are</span>
-        <h2 class="doc-section-title">We Ensure Best Medical Treatment For Your Health</h2>
+        <h2 class="doc-section-title">Practical, transparent clinic scheduling</h2>
         <p class="text-secondary mb-3">
-          Doccure makes healthcare accessible, transparent, and effortless. Whether you need an in-person clinic visit, a live serial queue update, or an online video consultation, our platform puts verified medical expertise in your hands.
+          Doccure helps patients find local physicians, compare consultation fees upfront, and book an appointment without spending hours on hold. Once scheduled, patients can follow live queue progress from their portal.
         </p>
-        <div class="row g-3 mt-3">
+        <div class="row g-3 mt-2">
           <div class="col-6">
             <div class="doc-card p-3">
-              <div class="h3 fw-bold text-primary mb-0">{{ doctors_count }}+</div>
-              <small class="text-muted">Verified Doctors</small>
+              <div class="h4 fw-bold text-primary mb-0">{{ doctors_count }}</div>
+              <small class="text-muted">Participating Doctors</small>
             </div>
           </div>
           <div class="col-6">
             <div class="doc-card p-3">
-              <div class="h3 fw-bold text-primary mb-0">{{ specialties_count }}+</div>
-              <small class="text-muted">Medical Specialities</small>
+              <div class="h4 fw-bold text-primary mb-0">{{ specialties_count }}</div>
+              <small class="text-muted">Medical Specialties</small>
             </div>
           </div>
         </div>
       </div>
       <div class="col-lg-6">
-        <img src="{% static 'images/hero-doctors.svg' %}" alt="About Doccure" class="img-fluid rounded-4 shadow-sm" />
+        <img src="{% static 'images/hero-clinic.jpg' %}" alt="Doccure partner clinic" class="img-fluid rounded-3 border" />
       </div>
     </div>
   </div>
