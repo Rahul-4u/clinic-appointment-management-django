@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register - Doccure{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-5">
+      <div class="col-lg-5 d-none d-lg-block">
+        <img src="{% static 'images/hero-doctors.svg' %}" alt="Doccure Register" class="img-fluid rounded-4" />
+      </div>
+      <div class="col-lg-6">
+        <div class="doc-card p-4 p-md-5">
+          <h2 class="h4 fw-bold mb-1">Create Doccure Account</h2>
+          <p class="small text-muted mb-4">Join as a Patient or Doctor to manage appointments seamlessly.</p>
+
+          <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+              <div class="alert alert-danger small">Please review the highlighted fields below.</div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold d-block">Register As</label>
+              <div class="d-flex gap-3">
+                {% for radio in form.role %}
+                  <label class="border rounded-3 px-3 py-2 flex-fill small fw-medium" style="cursor:pointer;">
+                    {{ radio.tag }} {{ radio.choice_label }}
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">First Name</label>
+                {{ form.first_name }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Last Name</label>
+                {{ form.last_name }}
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Email</label>
+                {{ form.email }}
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">City</label>
+                {{ form.city }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Specialty (For Doctors)</label>
+                {{ form.specialty }}
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Confirm Password</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors|join:", " }}</div>{% endif %}
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-doc-primary w-100 rounded-3 py-2">Create Account</button>
+          </form>
+
+          <p class="small text-center text-muted mt-4 mb-0">
+            Already registered? <a href="{% url 'login' %}" class="fw-semibold text-primary">Login Here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

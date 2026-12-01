@@ -1,0 +1,65 @@
+<footer class="doc-footer mt-auto">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <a class="doc-brand text-white mb-3" href="{% url 'home' %}">
+          <span class="doc-brand-icon"><i class="bi bi-heart-pulse-fill"></i></span>
+          <span>Doc<span class="text-info">cure</span></span>
+        </a>
+        <p class="small text-secondary mb-3" style="max-width: 320px;">
+          Discover verified doctors, book clinic or telehealth appointments with live serial tracking, and order authentic pharmacy essentials in one unified healthcare platform.
+        </p>
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-light rounded-circle" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>For Patients</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a class="doc-footer-link" href="{% url 'doctors_list' %}"><i class="bi bi-chevron-right small me-1"></i>Search Doctors</a></li>
+          <li><a class="doc-footer-link" href="{% url 'pharmacy' %}"><i class="bi bi-chevron-right small me-1"></i>Pharmacy</a></li>
+          <li><a class="doc-footer-link" href="{% url 'login' %}"><i class="bi bi-chevron-right small me-1"></i>Login</a></li>
+          <li><a class="doc-footer-link" href="{% url 'signup' %}"><i class="bi bi-chevron-right small me-1"></i>Register</a></li>
+          <li><a class="doc-footer-link" href="{% url 'dashboard' %}"><i class="bi bi-chevron-right small me-1"></i>Patient Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Specialities</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a class="doc-footer-link" href="{% url 'doctors_list' %}?specialty=cardiology"><i class="bi bi-chevron-right small me-1"></i>Cardiology</a></li>
+          <li><a class="doc-footer-link" href="{% url 'doctors_list' %}?specialty=neurology"><i class="bi bi-chevron-right small me-1"></i>Neurology</a></li>
+          <li><a class="doc-footer-link" href="{% url 'doctors_list' %}?specialty=orthopedic"><i class="bi bi-chevron-right small me-1"></i>Orthopedic</a></li>
+          <li><a class="doc-footer-link" href="{% url 'doctors_list' %}?specialty=dentist"><i class="bi bi-chevron-right small me-1"></i>Dentist</a></li>
+          <li><a class="doc-footer-link" href="{% url 'services' %}"><i class="bi bi-chevron-right small me-1"></i>All Services</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <h6>Contact &amp; Newsletter</h6>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill text-info me-2"></i>3556 Beech Street, San Francisco, CA 94108</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill text-info me-2"></i>+1 315 369 5943</li>
+          <li><i class="bi bi-envelope-fill text-info me-2"></i>info@doccure.example.com</li>
+        </ul>
+        <form action="{% url 'contact' %}" method="get" class="input-group">
+          <input type="email" class="form-control form-control-sm border-0" placeholder="Subscribe &amp; Stay Updated" aria-label="Newsletter email" />
+          <button class="btn btn-doc-mint btn-sm px-3" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="doc-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>&copy; 2026 Doccure Healthcare Platform. All rights reserved.</div>
+      <div class="d-flex gap-3">
+        <a href="{% url 'about' %}" class="text-secondary">About</a>
+        <a href="{% url 'faq' %}" class="text-secondary">FAQ</a>
+        <a href="{% url 'contact' %}" class="text-secondary">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>

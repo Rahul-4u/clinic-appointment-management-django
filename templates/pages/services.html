@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Clinic &amp; Specialities - Doccure{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active">Services &amp; Specialities</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-1">Medical Specialities &amp; Clinic Facilities</h1>
+    <p class="text-muted mb-0">Explore all clinical departments and diagnostic facilities available across Doccure.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <h3 class="h4 fw-bold mb-4">Medical Specialities</h3>
+    <div class="row g-4 mb-5">
+      {% for spec in specialties %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="{% url 'doctors_list' %}?specialty={{ spec.id }}" class="doc-specialty-card">
+            <div class="doc-specialty-circle">
+              <i class="{{ spec.icon_class }}"></i>
+            </div>
+            <h5 class="fs-6 fw-bold mb-1">{{ spec.name }}</h5>
+            <p class="small text-muted mb-2">{{ spec.description|truncatewords:10 }}</p>
+            <span class="badge bg-primary-subtle text-primary rounded-pill">{{ spec.doctor_count }} Doctors</span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    <h3 class="h4 fw-bold mb-4">Clinic Features</h3>
+    <div class="row g-4">
+      {% for feat in clinic_features %}
+        <div class="col-md-6 col-lg-4">
+          <div class="doc-card p-4 h-100">
+            <div class="doc-service-icon bg-primary-subtle text-primary mb-3">
+              <i class="bi {{ feat.icon }}"></i>
+            </div>
+            <h5 class="fs-6 fw-bold">{{ feat.title }}</h5>
+            <p class="small text-muted mb-0">{{ feat.desc }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

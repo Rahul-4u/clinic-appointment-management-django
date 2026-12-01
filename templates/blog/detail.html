@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }} - Doccure Blog{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'blog_list' %}">Blog</a></li>
+        <li class="breadcrumb-item active">{{ post.category }}</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-2">{{ post.title }}</h1>
+    <div class="small text-muted">
+      By <strong>{{ post.author_name }}</strong> &middot; {{ post.published_at|date:"M d, Y" }} &middot; {{ post.read_minutes }} min read
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <article class="doc-card p-4 p-md-5">
+          <img src="{% static post.image_static %}" alt="{{ post.title }}" class="img-fluid rounded-4 mb-4 w-100" style="max-height: 300px; object-fit: cover;" />
+          <p class="lead text-dark fw-medium mb-4">{{ post.excerpt }}</p>
+          <div class="text-secondary" style="white-space: pre-line;">{{ post.content }}</div>
+        </article>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="doc-card p-4 mb-4">
+          <h5 class="fw-bold mb-3">Latest Articles</h5>
+          {% for item in recent_posts %}
+            <div class="pb-3 mb-3 border-bottom">
+              <a href="{% url 'blog_detail' item.slug %}" class="fw-semibold text-dark d-block mb-1">{{ item.title }}</a>
+              <small class="text-muted">{{ item.published_at|date:"M d, Y" }}</small>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="doc-card p-4 bg-primary text-white border-0">
+          <h5 class="text-white fw-bold mb-2">Need Medical Advice?</h5>
+          <p class="small opacity-75 mb-3">Book a clinic or video consultation with a verified Doccure specialist today.</p>
+          <a href="{% url 'doctors_list' %}" class="btn btn-doc-mint btn-sm rounded-pill px-4">Find a Doctor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

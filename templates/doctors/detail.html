@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ doctor.full_name }} - Doccure{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'doctors_list' %}">Doctors</a></li>
+        <li class="breadcrumb-item active">{{ doctor.full_name }}</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-0">Doctor Profile</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Top Profile Header Card -->
+    <div class="doc-card p-4 mb-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-3 text-center">
+          <img src="{% static doctor.avatar_static %}" alt="{{ doctor.full_name }}" class="img-fluid rounded-4" style="max-height: 210px;" />
+        </div>
+        <div class="col-md-6">
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="badge bg-primary-subtle text-primary">{{ doctor.specialty.name|default:"General Medicine" }}</span>
+            {% if doctor.is_available %}
+              <span class="badge bg-success-subtle text-success">Accepting Appointments</span>
+            {% else %}
+              <span class="badge bg-secondary-subtle text-secondary">Currently Busy</span>
+            {% endif %}
+          </div>
+          <h2 class="h3 fw-bold mb-1">
+            {{ doctor.full_name }}
+            <i class="bi bi-patch-check-fill doc-verified ms-1"></i>
+          </h2>
+          <p class="text-muted mb-2">{{ doctor.qualification }}</p>
+          <div class="doc-stars mb-3">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="text-dark fw-semibold ms-1">{{ doctor.average_rating }}</span>
+            <span class="text-muted small">({{ doctor.review_count }} Verified Reviews)</span>
+          </div>
+          <div class="small text-secondary mb-2">
+            <i class="bi bi-hospital text-primary me-2"></i><strong>{{ doctor.clinic_name }}</strong> &mdash; {{ doctor.clinic_address }}, {{ doctor.city }}
+          </div>
+          <div class="small text-secondary">
+            <i class="bi bi-award text-primary me-2"></i>{{ doctor.experience_years }} Years Clinical Experience &middot; {{ doctor.available_days }} ({{ doctor.available_hours }})
+          </div>
+        </div>
+        <div class="col-md-3 text-md-end border-md-start">
+          <div class="small text-muted">Consultation Fee</div>
+          <div class="display-6 fw-bold text-primary mb-2">${{ doctor.consultation_fee|floatformat:0 }}</div>
+          <p class="small text-muted mb-3">Clinic Visit or Video Call</p>
+          <a href="{% url 'book_appointment' doctor.pk %}" class="btn btn-doc-primary w-100 rounded-3 py-2 mb-2">
+            <i class="bi bi-calendar2-check me-1"></i> Book Appointment
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left Main Tabs -->
+      <div class="col-lg-8">
+        <div class="doc-card p-4">
+          <ul class="nav nav-pills mb-4 gap-2" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button">Overview</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-location" type="button">Clinic &amp; Hours</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-reviews" type="button">Reviews ({{ reviews.count }})</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-overview">
+              <h5 class="fw-bold mb-2">About {{ doctor.full_name }}</h5>
+              <p class="text-secondary mb-4">
+                {{ doctor.bio|default:"Experienced board-certified specialist dedicated to compassionate, evidence-based clinical diagnosis and personalized treatment plans." }}
+              </p>
+
+              <h6 class="fw-bold mb-3">Services &amp; Specializations</h6>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                {% for srv in doctor.services_list %}
+                  <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-medium">
+                    <i class="bi bi-check2-circle me-1"></i>{{ srv }}
+                  </span>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-location">
+              <h5 class="fw-bold mb-3">Clinic Details</h5>
+              <div class="p-3 rounded-3 bg-light border mb-3">
+                <div class="fw-bold text-dark">{{ doctor.clinic_name }}</div>
+                <div class="small text-muted mb-2">{{ doctor.clinic_address }}, {{ doctor.city }}</div>
+                <div class="small text-primary fw-semibold">
+                  <i class="bi bi-clock me-1"></i>{{ doctor.available_days }} &middot; {{ doctor.available_hours }}
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-reviews">
+              <h5 class="fw-bold mb-3">Patient Feedback</h5>
+              {% for rev in reviews %}
+                <div class="border rounded-3 p-3 mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <strong>{{ rev.patient.get_full_name|default:rev.patient.username }}</strong>
+                    <span class="doc-stars fw-semibold"><i class="bi bi-star-fill"></i> {{ rev.rating }}/5</span>
+                  </div>
+                  <div class="fw-semibold small text-primary mb-1">{{ rev.title }}</div>
+                  <p class="small text-muted mb-1">{{ rev.comment }}</p>
+                  <small class="text-secondary">{{ rev.created_at|date:"M d, Y" }}</small>
+                </div>
+              {% empty %}
+                <p class="text-muted small">Be the first patient to leave a review for {{ doctor.full_name }}.</p>
+              {% endfor %}
+
+              <hr class="my-4" />
+              <h6 class="fw-bold mb-3">Write a Review</h6>
+              {% if user.is_authenticated %}
+                <form method="post">
+                  {% csrf_token %}
+                  <div class="row g-3">
+                    <div class="col-md-4">{{ review_form.rating.label_tag }}{{ review_form.rating }}</div>
+                    <div class="col-md-8">{{ review_form.title.label_tag }}{{ review_form.title }}</div>
+                    <div class="col-12">{{ review_form.comment.label_tag }}{{ review_form.comment }}</div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-doc-primary rounded-3 px-4">Submit Review</button>
+                    </div>
+                  </div>
+                </form>
+              {% else %}
+                <a href="{% url 'login' %}" class="btn btn-doc-outline btn-sm rounded-pill px-3">Login to Write a Review</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Booking Slots Sidebar -->
+      <div class="col-lg-4">
+        <div class="doc-card p-4">
+          <h5 class="fw-bold mb-2">Quick Slot Booking</h5>
+          <p class="small text-muted mb-3">Select an available slot for today ({{ today_iso }}) to jump straight to confirmation:</p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            {% for slot in time_slots %}
+              <a href="{% url 'book_appointment' doctor.pk %}?date={{ today_iso }}&slot={{ slot|urlencode }}" class="doc-slot-btn">
+                {{ slot }}
+              </a>
+            {% endfor %}
+          </div>
+          <a href="{% url 'book_appointment' doctor.pk %}" class="btn btn-doc-primary w-100 rounded-3">
+            Choose Custom Date &amp; Time
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

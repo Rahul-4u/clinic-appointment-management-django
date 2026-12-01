@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ - Doccure{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active">FAQ</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-1">Frequently Asked Questions</h1>
+    <p class="text-muted mb-0">Everything you need to know about appointments, telehealth, and serial tracking.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="accordion" id="faqPageAccordion">
+          {% for item in faqs %}
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden shadow-sm">
+              <h2 class="accordion-header">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %} fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faqPage{{ forloop.counter }}">
+                  {{ item.q }}
+                </button>
+              </h2>
+              <div id="faqPage{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqPageAccordion">
+                <div class="accordion-body text-muted">{{ item.a }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

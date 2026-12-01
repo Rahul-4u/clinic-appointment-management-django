@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Pharmacy &amp; Health Store - Doccure{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active">Pharmacy</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-1">Doccure Online Pharmacy</h1>
+    <p class="text-muted mb-0">Authentic medicines, wellness supplements, and home diagnostic kits.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{% url 'pharmacy' %}" class="btn btn-sm rounded-pill {% if not active_category %}btn-doc-primary{% else %}btn-doc-outline{% endif %}">All Products</a>
+      {% for cat in categories %}
+        <a href="{% url 'pharmacy' %}?category={{ cat|urlencode }}" class="btn btn-sm rounded-pill {% if active_category == cat %}btn-doc-primary{% else %}btn-doc-outline{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="row g-4">
+          {% for prod in products %}
+            <div class="col-md-6">
+              <div class="doc-card p-3 h-100 d-flex flex-column">
+                <div class="position-relative mb-3">
+                  {% if prod.badge %}
+                    <span class="badge bg-success position-absolute top-0 start-0 m-2">{{ prod.badge }}</span>
+                  {% endif %}
+                  <img src="{% static prod.image_static %}" alt="{{ prod.name }}" class="img-fluid rounded-3 w-100" style="height: 170px; object-fit: contain;" />
+                </div>
+                <span class="small text-primary fw-semibold">{{ prod.category }}</span>
+                <h5 class="fs-6 fw-bold mb-1">{{ prod.name }}</h5>
+                <small class="text-muted mb-2">{{ prod.unit_label }}</small>
+                <p class="small text-secondary flex-grow-1">{{ prod.description }}</p>
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                  <div>
+                    <span class="h5 fw-bold text-primary mb-0">${{ prod.price }}</span>
+                    {% if prod.original_price %}
+                      <small class="text-muted text-decoration-line-through ms-1">${{ prod.original_price }}</small>
+                    {% endif %}
+                  </div>
+                  <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="add" />
+                    <input type="hidden" name="product_id" value="{{ prod.pk }}" />
+                    <button type="submit" class="btn btn-doc-primary btn-sm rounded-pill px-3">
+                      <i class="bi bi-cart-plus me-1"></i> Add
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="doc-card p-4 sticky-top" style="top: 90px;">
+          <h5 class="fw-bold mb-3"><i class="bi bi-bag-check text-primary me-2"></i>Your Pharmacy Cart</h5>
+          {% if cart_items %}
+            <ul class="list-unstyled small mb-3">
+              {% for item in cart_items %}
+                <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                  <div>
+                    <div class="fw-semibold">{{ item.product.name }}</div>
+                    <small class="text-muted">Qty: {{ item.qty }} &times; ${{ item.product.price }}</small>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <strong>${{ item.subtotal }}</strong>
+                    <form method="post">
+                      {% csrf_token %}
+                      <input type="hidden" name="action" value="remove" />
+                      <input type="hidden" name="product_id" value="{{ item.product.pk }}" />
+                      <button type="submit" class="btn btn-sm text-danger p-0" title="Remove"><i class="bi bi-trash"></i></button>
+                    </form>
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+            <div class="d-flex justify-content-between fw-bold mb-3">
+              <span>Total</span>
+              <span class="text-primary">${{ cart_total }}</span>
+            </div>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="checkout" />
+              <button type="submit" class="btn btn-doc-primary w-100 rounded-3">Place Order</button>
+            </form>
+          {% else %}
+            <p class="small text-muted mb-0">Your pharmacy cart is empty. Add medicines or wellness products to order.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

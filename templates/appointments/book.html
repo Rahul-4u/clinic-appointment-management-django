@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Book Appointment - {{ doctor.full_name }}{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'doctor_detail' doctor.pk %}">{{ doctor.full_name }}</a></li>
+        <li class="breadcrumb-item active">Booking &amp; Checkout</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-0">Schedule Your Appointment</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="doc-card p-4">
+          <h4 class="h5 fw-bold mb-4">Appointment Details</h4>
+          <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Appointment Date</label>
+                {{ form.appointment_date }}
+                {% if form.appointment_date.errors %}
+                  <div class="text-danger small mt-1">{{ form.appointment_date.errors|join:", " }}</div>
+                {% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Consultation Mode</label>
+                {{ form.visit_type }}
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold small d-block">Select Time Slot</label>
+              <div class="d-none">{{ form.time_slot }}</div>
+              <div class="d-flex flex-wrap gap-2" id="slotPicker">
+                {% for slot in time_slots %}
+                  <button type="button" class="doc-slot-btn {% if form.time_slot.value == slot or not form.time_slot.value and slot == '10:00 AM' %}active{% endif %}" data-slot="{{ slot }}">
+                    {{ slot }}
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold small">Symptoms / Reason for Visit</label>
+              {{ form.reason }}
+            </div>
+
+            <button type="submit" class="btn btn-doc-primary btn-lg rounded-3 px-5">
+              <i class="bi bi-check2-circle me-1"></i> Confirm &amp; Generate Serial
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="col-lg-4">
+        <div class="doc-card p-4">
+          <h5 class="fw-bold mb-3 pb-2 border-bottom">Booking Summary</h5>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="{% static doctor.avatar_static %}" alt="{{ doctor.full_name }}" class="rounded-3" style="width: 72px; height: 72px; object-fit: cover;" />
+            <div>
+              <h6 class="fw-bold mb-1">{{ doctor.full_name }}</h6>
+              <div class="small text-primary">{{ doctor.specialty.name|default:"Specialist" }}</div>
+              <div class="small text-muted">{{ doctor.clinic_name }}, {{ doctor.city }}</div>
+            </div>
+          </div>
+
+          <ul class="list-unstyled small mb-4">
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Consultation Fee</span>
+              <strong>${{ doctor.consultation_fee|floatformat:2 }}</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Booking &amp; Queue Service</span>
+              <strong>${{ platform_fee|floatformat:2 }}</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 fs-6">
+              <span class="fw-bold">Estimated Total</span>
+              <strong class="text-primary">${{ total_fee|floatformat:2 }}</strong>
+            </li>
+          </ul>
+
+          <div class="p-3 rounded-3 bg-light small text-muted">
+            <i class="bi bi-info-circle text-primary me-1"></i>
+            Your sequential queue serial number will be assigned automatically upon confirmation.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll('#slotPicker .doc-slot-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#slotPicker .doc-slot-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const select = document.getElementById('id_time_slot');
+      if (select) select.value = this.dataset.slot;
+    });
+  });
+</script>
+{% endblock %}

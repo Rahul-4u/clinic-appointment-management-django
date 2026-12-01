@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Find Doctors - Doccure{% endblock %}
+
+{% block content %}
+<section class="doc-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active">Doctors</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+      <div>
+        <h1 class="h3 fw-bold mb-1">Find &amp; Book Verified Doctors</h1>
+        <p class="text-muted mb-0">{{ doctors.count }} match{{ doctors.count|pluralize:"es" }} found across our clinics</p>
+      </div>
+      <form method="get" class="d-flex align-items-center gap-2">
+        {% if filters.q %}<input type="hidden" name="q" value="{{ filters.q }}" />{% endif %}
+        {% if filters.specialty %}<input type="hidden" name="specialty" value="{{ filters.specialty }}" />{% endif %}
+        {% if filters.city %}<input type="hidden" name="city" value="{{ filters.city }}" />{% endif %}
+        {% if filters.gender %}<input type="hidden" name="gender" value="{{ filters.gender }}" />{% endif %}
+        {% if filters.available %}<input type="hidden" name="available" value="{{ filters.available }}" />{% endif %}
+        <label class="small text-muted text-nowrap">Sort by:</label>
+        <select name="sort" class="form-select form-select-sm" onchange="this.form.submit()">
+          <option value="featured" {% if filters.sort == 'featured' %}selected{% endif %}>Featured</option>
+          <option value="fee_asc" {% if filters.sort == 'fee_asc' %}selected{% endif %}>Fee: Low to High</option>
+          <option value="fee_desc" {% if filters.sort == 'fee_desc' %}selected{% endif %}>Fee: High to Low</option>
+          <option value="exp_desc" {% if filters.sort == 'exp_desc' %}selected{% endif %}>Most Experienced</option>
+        </select>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Filter Sidebar -->
+      <div class="col-lg-3">
+        <div class="doc-card p-4 sticky-top" style="top: 90px;">
+          <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <h5 class="fs-6 fw-bold mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Search Filter</h5>
+            <a href="{% url 'doctors_list' %}" class="small text-primary">Reset</a>
+          </div>
+
+          <form method="get">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Keyword</label>
+              <input type="text" name="q" value="{{ filters.q }}" class="form-control form-control-sm" placeholder="Name, clinic, service..." />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">City / Location</label>
+              <select name="city" class="form-select form-select-sm">
+                <option value="">All Cities</option>
+                {% for c in cities %}
+                  <option value="{{ c }}" {% if filters.city == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Specialty</label>
+              <select name="specialty" class="form-select form-select-sm">
+                <option value="">All Specialities</option>
+                {% for spec in specialties %}
+                  <option value="{{ spec.id }}" {% if filters.specialty == spec.id|stringformat:'s' or filters.specialty|lower == spec.slug %}selected{% endif %}>
+                    {{ spec.name }} ({{ spec.doctor_count }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Gender</label>
+              <select name="gender" class="form-select form-select-sm">
+                <option value="">Any Gender</option>
+                <option value="Male" {% if filters.gender == 'Male' %}selected{% endif %}>Male Doctor</option>
+                <option value="Female" {% if filters.gender == 'Female' %}selected{% endif %}>Female Doctor</option>
+              </select>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" name="available" value="1" id="availOnly" {% if filters.available == '1' %}checked{% endif %} />
+              <label class="form-check-label small fw-medium" for="availOnly">Available Today Only</label>
+            </div>
+
+            <button type="submit" class="btn btn-doc-primary w-100 rounded-3 btn-sm py-2">
+              <i class="bi bi-search me-1"></i> Apply Filters
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Doctors Results -->
+      <div class="col-lg-9">
+        {% if doctors %}
+          <div class="d-flex flex-column gap-3">
+            {% for doc in doctors %}
+              <div class="doc-card p-3 p-md-4">
+                <div class="row g-3 align-items-center">
+                  <div class="col-md-3 text-center">
+                    <img src="{% static doc.avatar_static %}" alt="{{ doc.full_name }}" class="img-fluid rounded-3" style="max-height: 170px;" />
+                  </div>
+                  <div class="col-md-6">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <span class="badge bg-primary-subtle text-primary">{{ doc.specialty.name|default:"General" }}</span>
+                      {% if doc.is_available %}
+                        <span class="badge bg-success-subtle text-success">Available Today</span>
+                      {% endif %}
+                    </div>
+                    <h4 class="h5 fw-bold mb-1">
+                      <a href="{% url 'doctor_detail' doc.pk %}" class="text-dark">{{ doc.full_name }}</a>
+                      <i class="bi bi-patch-check-fill doc-verified ms-1"></i>
+                    </h4>
+                    <p class="small text-muted mb-2">{{ doc.qualification }} &middot; {{ doc.experience_years }} Years Experience</p>
+                    <div class="doc-stars mb-2">
+                      <i class="bi bi-star-fill"></i> {{ doc.average_rating }}
+                      <span class="text-muted small">({{ doc.review_count }} Reviews)</span>
+                    </div>
+                    <div class="small text-secondary mb-2">
+                      <i class="bi bi-hospital text-primary me-1"></i> {{ doc.clinic_name }} &mdash; {{ doc.city }}
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">
+                      {% for srv in doc.services_list|slice:":3" %}
+                        <span class="badge bg-light text-secondary border fw-normal">{{ srv }}</span>
+                      {% endfor %}
+                    </div>
+                  </div>
+                  <div class="col-md-3 border-md-start text-md-end d-flex flex-column justify-content-between gap-2">
+                    <div>
+                      <div class="small text-muted">Consultation Fee</div>
+                      <div class="h4 fw-bold text-primary mb-1">${{ doc.consultation_fee|floatformat:0 }}</div>
+                      <div class="small text-muted"><i class="bi bi-clock me-1"></i>{{ doc.available_days }}</div>
+                    </div>
+                    <div class="d-grid gap-2 mt-2">
+                      <a href="{% url 'doctor_detail' doc.pk %}" class="btn btn-doc-outline btn-sm rounded-3">View Profile</a>
+                      <a href="{% url 'book_appointment' doc.pk %}" class="btn btn-doc-primary btn-sm rounded-3">Book Appointment</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="doc-card p-5 text-center">
+            <i class="bi bi-search text-primary fs-1"></i>
+            <h4 class="mt-3">No Doctors Matched Your Filters</h4>
+            <p class="text-muted">Try clearing one or more filters to browse all verified specialists.</p>
+            <a href="{% url 'doctors_list' %}" class="btn btn-doc-primary rounded-pill px-4">Show All Doctors</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

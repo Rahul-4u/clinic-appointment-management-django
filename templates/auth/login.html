@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login - Doccure{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-5">
+      <div class="col-lg-6 d-none d-lg-block">
+        <img src="{% static 'images/hero-doctors.svg' %}" alt="Doccure Login" class="img-fluid rounded-4" />
+      </div>
+      <div class="col-lg-5">
+        <div class="doc-card p-4 p-md-5">
+          <h2 class="h4 fw-bold mb-1">Login to Doccure</h2>
+          <p class="small text-muted mb-4">Access your Patient or Doctor appointment portal.</p>
+
+          <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Username</label>
+              {{ form.username }}
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Password</label>
+              {{ form.password }}
+            </div>
+
+            <button type="submit" class="btn btn-doc-primary w-100 rounded-3 py-2 mb-3">Login</button>
+          </form>
+
+          <div class="border-top pt-3 mt-2">
+            <div class="small text-muted fw-semibold mb-2 text-center">Quick Demo Access (1-Click)</div>
+            <div class="d-flex gap-2">
+              <form method="post" action="{% url 'demo_login' %}" class="flex-fill">
+                {% csrf_token %}
+                <input type="hidden" name="role" value="patient" />
+                <button type="submit" class="btn btn-doc-outline btn-sm w-100 rounded-3">Patient Demo</button>
+              </form>
+              <form method="post" action="{% url 'demo_login' %}" class="flex-fill">
+                {% csrf_token %}
+                <input type="hidden" name="role" value="doctor" />
+                <button type="submit" class="btn btn-doc-mint btn-sm w-100 rounded-3">Doctor Demo</button>
+              </form>
+            </div>
+          </div>
+
+          <p class="small text-center text-muted mt-4 mb-0">
+            Don&apos;t have an account? <a href="{% url 'signup' %}" class="fw-semibold text-primary">Register Now</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
