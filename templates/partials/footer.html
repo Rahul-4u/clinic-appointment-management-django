@@ -3,16 +3,16 @@
     <div class="row g-4">
       <div class="col-lg-4 col-md-6">
         <a class="doc-brand text-white mb-3" href="{% url 'home' %}">
-          <span class="doc-brand-icon"><i class="bi bi-plus-lg"></i></span>
-          <span>Doc<span class="text-primary">cure</span></span>
+          <span class="doc-brand-icon"><i class="bi bi-activity"></i></span>
+          <span class="text-white">Doc<span class="accent">cure</span></span>
         </a>
-        <p class="small text-secondary mb-3" style="max-width: 310px;">
-          Book appointments with board-certified doctors, check clinic hours, and track your visit queue online.
+        <p class="small text-secondary mb-3" style="max-width: 320px;">
+          Next-generation clinic scheduling, verified board-certified specialists, live queue serial tracking, and instant telehealth care.
         </p>
         <div class="d-flex gap-2">
-          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-2" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-2" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-2" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-circle" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-circle" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="btn btn-sm btn-outline-secondary text-light border-secondary rounded-circle" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
         </div>
       </div>
 
@@ -40,13 +40,13 @@
 
       <div class="col-lg-4 col-md-6">
         <h6>Clinic Support</h6>
-        <ul class="list-unstyled small mb-3">
-          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-secondary"></i>3556 Beech Street, San Francisco, CA 94108</li>
-          <li class="mb-2"><i class="bi bi-telephone me-2 text-secondary"></i>+1 (315) 369-5943</li>
-          <li><i class="bi bi-envelope me-2 text-secondary"></i>support@doccureclinic.com</li>
+        <ul class="list-unstyled small mb-3 text-secondary">
+          <li class="mb-2"><i class="bi bi-geo-alt me-2 text-info"></i>3556 Beech Street, San Francisco, CA 94108</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2 text-info"></i>+1 (315) 369-5943</li>
+          <li><i class="bi bi-envelope me-2 text-info"></i>support@doccureclinic.com</li>
         </ul>
         <form action="{% url 'contact' %}" method="get" class="input-group input-group-sm">
-          <input type="email" class="form-control border-0" placeholder="Email for clinic updates" aria-label="Email" />
+          <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="Email for clinic updates" aria-label="Email" />
           <button class="btn btn-doc-primary px-3" type="submit">Subscribe</button>
         </form>
       </div>

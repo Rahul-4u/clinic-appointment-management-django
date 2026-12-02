@@ -1,29 +1,38 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Doccure — Find a Doctor &amp; Book Clinic Appointments{% endblock %}
+{% block title %}Doccure — Precision Healthcare &amp; Live Queue Booking{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
+<!-- Hero Section: Aurora Clinical Command Center -->
 <section class="doc-hero">
-  <div class="container">
+  <div class="doc-hero-grid-bg" aria-hidden="true"></div>
+  <div class="doc-aurora-orb orb-1" aria-hidden="true"></div>
+  <div class="doc-aurora-orb orb-2" aria-hidden="true"></div>
+
+  <div class="container position-relative">
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
-        <div class="doc-hero-kicker">Online Clinic &amp; Specialist Scheduling</div>
+        <div class="doc-hero-kicker">
+          <span class="doc-pulse-dot"></span>
+          <span>Live Queue Telemetry &amp; Verified Specialists</span>
+        </div>
+
         <h1 class="doc-hero-title mb-3">
-          Find a doctor you trust and book your visit
+          Healthcare Reimagined. <span class="doc-text-gradient">Zero Wait Guesswork.</span>
         </h1>
+
         <p class="doc-hero-lead mb-4">
-          Compare local clinics, check verified patient ratings, and reserve an in-person or video slot in a couple of minutes.
+          Compare board-certified specialists, lock in an in-clinic or HD video slot in seconds, and follow your live serial queue in real time.
         </p>
 
-        <!-- Search Form -->
+        <!-- Glassmorphic Search Dock -->
         <form action="{% url 'doctors_list' %}" method="get" class="doc-search-box mb-3">
           <div class="row g-2 align-items-center">
             <div class="col-lg-3 doc-search-divider">
               <div class="input-group">
-                <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-geo-alt"></i></span>
-                <select name="city" class="form-select bg-transparent" aria-label="City">
+                <span class="input-group-text bg-transparent border-0 text-info"><i class="bi bi-geo-alt-fill"></i></span>
+                <select name="city" class="form-select" aria-label="City">
                   <option value="">All Cities</option>
                   {% for c in cities %}
                     <option value="{{ c }}">{{ c }}</option>
@@ -33,8 +42,8 @@
             </div>
             <div class="col-lg-3 doc-search-divider">
               <div class="input-group">
-                <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-heart-pulse"></i></span>
-                <select name="specialty" class="form-select bg-transparent" aria-label="Specialty">
+                <span class="input-group-text bg-transparent border-0 text-info"><i class="bi bi-heart-pulse-fill"></i></span>
+                <select name="specialty" class="form-select" aria-label="Specialty">
                   <option value="">All Specialties</option>
                   {% for spec in specialties %}
                     <option value="{{ spec.id }}">{{ spec.name }}</option>
@@ -44,34 +53,74 @@
             </div>
             <div class="col-lg-4">
               <div class="input-group">
-                <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
-                <input type="text" name="q" class="form-control bg-transparent" placeholder="Doctor name, clinic, or condition" />
+                <span class="input-group-text bg-transparent border-0 text-info"><i class="bi bi-search"></i></span>
+                <input type="text" name="q" class="form-control" placeholder="Doctor, clinic, or symptom..." />
               </div>
             </div>
             <div class="col-lg-2 d-grid">
-              <button type="submit" class="btn btn-doc-primary py-2 rounded-2">Search</button>
+              <button type="submit" class="btn btn-doc-primary py-2 rounded-3">Find Care</button>
             </div>
           </div>
         </form>
 
+        <!-- Quick Specialty Chips -->
         <div class="d-flex flex-wrap align-items-center gap-2">
-          <span class="small text-muted me-1">Common visits:</span>
+          <span class="small text-muted me-1">Quick access:</span>
           {% for spec in specialties|slice:":5" %}
             <a href="{% url 'doctors_list' %}?specialty={{ spec.id }}" class="doc-chip">
-              {{ spec.name }}
+              <i class="{{ spec.icon_class }} text-info"></i> {{ spec.name }}
             </a>
           {% endfor %}
         </div>
+
+        <!-- Animated Telemetry Metrics -->
+        <div class="doc-hero-metrics">
+          <div class="doc-metric-pill doc-spotlight">
+            <div class="doc-metric-val doc-count-up" data-target="{{ stats.doctors }}" data-suffix="+">0+</div>
+            <div class="doc-metric-label">Verified Specialists</div>
+          </div>
+          <div class="doc-metric-pill doc-spotlight">
+            <div class="doc-metric-val doc-count-up" data-target="{{ stats.specialties }}" data-suffix="">0</div>
+            <div class="doc-metric-label">Clinical Departments</div>
+          </div>
+          <div class="doc-metric-pill doc-spotlight">
+            <div class="doc-metric-val doc-count-up" data-target="{{ stats.patients }}" data-suffix="+">0+</div>
+            <div class="doc-metric-label">Patients Served</div>
+          </div>
+        </div>
       </div>
 
+      <!-- 3D Interactive Hero Visual Stage -->
       <div class="col-lg-5">
-        <div class="doc-hero-photo-wrap">
-          <img src="{% static 'images/hero-clinic.jpg' %}" alt="Doctor checking patient blood pressure at Doccure Clinic" />
-          <div class="doc-hero-caption d-none d-sm-flex align-items-center gap-2">
-            <span class="text-success fs-5"><i class="bi bi-check-circle-fill"></i></span>
-            <div>
-              <div class="fw-semibold small text-dark lh-sm">Same-day clinic &amp; video slots</div>
-              <div class="text-muted" style="font-size: 0.75rem;">Upfront consultation fees</div>
+        <div class="doc-hero-stage">
+          <div class="doc-hero-photo-wrap">
+            <img src="{% static 'images/hero-clinic.jpg' %}" alt="Doctor consulting a patient at Doccure Clinic" />
+
+            <!-- Floating Live Queue HUD -->
+            <div class="doc-hero-hud doc-hero-hud-top d-flex align-items-center gap-2">
+              <span class="doc-pulse-dot"></span>
+              <div>
+                <div class="fw-bold font-mono-num" style="font-size: 0.78rem;">NOW SERVING #04</div>
+                <div class="text-info" style="font-size: 0.7rem;">Est. wait &lt; 8 mins</div>
+              </div>
+            </div>
+
+            <!-- Animated ECG Heartbeat Waveform -->
+            <div class="doc-ecg-strip d-none d-sm-block">
+              <svg viewBox="0 0 360 44" width="100%" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="doc-ecg-path" d="M0 24 H70 L84 24 L92 10 L102 38 L112 4 L122 34 L130 24 H210 L224 24 L232 12 L242 36 L252 6 L262 32 L270 24 H360" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <!-- Bottom Glass Bar -->
+            <div class="doc-hero-hud doc-hero-hud-bottom">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">
+                  <i class="bi bi-shield-check me-1"></i> HIPAA-Ready Care
+                </span>
+                <span class="small fw-semibold d-none d-sm-inline">Same-day clinic &amp; video slots</span>
+              </div>
+              <span class="font-mono-num text-warning fw-bold small"><i class="bi bi-star-fill me-1"></i>4.9</span>
             </div>
           </div>
         </div>
@@ -80,72 +129,97 @@
   </div>
 </section>
 
-<!-- Quick Links Strip -->
-<section class="py-4 bg-light border-bottom">
+<!-- Infinite Capabilities Marquee -->
+<div class="doc-marquee-wrap" aria-label="Healthcare capabilities">
+  <div class="doc-marquee-track">
+    <span class="doc-marquee-item"><i class="bi bi-activity"></i> Live Queue Serial Tracking</span>
+    <span class="doc-marquee-item"><i class="bi bi-camera-video"></i> 24/7 HD Video Consultations</span>
+    <span class="doc-marquee-item"><i class="bi bi-patch-check"></i> Board-Certified Physicians</span>
+    <span class="doc-marquee-item"><i class="bi bi-capsule"></i> Express Digital Pharmacy</span>
+    <span class="doc-marquee-item"><i class="bi bi-droplet-half"></i> On-Site Diagnostic Labs</span>
+    <span class="doc-marquee-item"><i class="bi bi-shield-lock"></i> Upfront Transparent Fees</span>
+    <span class="doc-marquee-item"><i class="bi bi-activity"></i> Live Queue Serial Tracking</span>
+    <span class="doc-marquee-item"><i class="bi bi-camera-video"></i> 24/7 HD Video Consultations</span>
+    <span class="doc-marquee-item"><i class="bi bi-patch-check"></i> Board-Certified Physicians</span>
+    <span class="doc-marquee-item"><i class="bi bi-capsule"></i> Express Digital Pharmacy</span>
+    <span class="doc-marquee-item"><i class="bi bi-droplet-half"></i> On-Site Diagnostic Labs</span>
+    <span class="doc-marquee-item"><i class="bi bi-shield-lock"></i> Upfront Transparent Fees</span>
+  </div>
+</div>
+
+<!-- Quick Access Care Bento Strip -->
+<section class="py-4">
   <div class="container">
-    <div class="row g-3">
+    <div class="row g-3 doc-reveal">
       <div class="col-md-6 col-lg-3">
-        <a href="{% url 'doctors_list' %}" class="doc-service-pill-card d-flex align-items-center gap-3">
-          <span class="doc-service-icon bg-primary-subtle text-primary"><i class="bi bi-calendar2-check"></i></span>
-          <div>
-            <div class="fw-semibold text-dark small">Clinic Appointments</div>
-            <div class="text-muted" style="font-size: 0.78rem;">Choose your date &amp; time slot</div>
+        <a href="{% url 'doctors_list' %}" class="doc-service-pill-card doc-spotlight">
+          <span class="doc-service-icon bg-primary-subtle text-primary"><i class="bi bi-calendar2-check-fill"></i></span>
+          <div class="flex-grow-1">
+            <div class="fw-bold small" style="color: var(--doc-heading);">Clinic Appointments</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Instant date &amp; serial booking</div>
           </div>
+          <i class="bi bi-arrow-up-right text-muted"></i>
         </a>
       </div>
       <div class="col-md-6 col-lg-3">
-        <a href="{% url 'doctors_list' %}?available=1" class="doc-service-pill-card d-flex align-items-center gap-3">
-          <span class="doc-service-icon bg-info-subtle text-info"><i class="bi bi-camera-video"></i></span>
-          <div>
-            <div class="fw-semibold text-dark small">Video Visits</div>
-            <div class="text-muted" style="font-size: 0.78rem;">Online consults from home</div>
+        <a href="{% url 'doctors_list' %}?available=1" class="doc-service-pill-card doc-spotlight">
+          <span class="doc-service-icon bg-info-subtle text-info"><i class="bi bi-camera-video-fill"></i></span>
+          <div class="flex-grow-1">
+            <div class="fw-bold small" style="color: var(--doc-heading);">Video Telehealth</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Consult specialists from home</div>
           </div>
+          <i class="bi bi-arrow-up-right text-muted"></i>
         </a>
       </div>
       <div class="col-md-6 col-lg-3">
-        <a href="{% url 'pharmacy' %}" class="doc-service-pill-card d-flex align-items-center gap-3">
-          <span class="doc-service-icon bg-success-subtle text-success"><i class="bi bi-capsule"></i></span>
-          <div>
-            <div class="fw-semibold text-dark small">Pharmacy Store</div>
-            <div class="text-muted" style="font-size: 0.78rem;">Supplements &amp; home monitors</div>
+        <a href="{% url 'pharmacy' %}" class="doc-service-pill-card doc-spotlight">
+          <span class="doc-service-icon bg-success-subtle text-success"><i class="bi bi-capsule-pill"></i></span>
+          <div class="flex-grow-1">
+            <div class="fw-bold small" style="color: var(--doc-heading);">Pharmacy Store</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Meds &amp; smart health monitors</div>
           </div>
+          <i class="bi bi-arrow-up-right text-muted"></i>
         </a>
       </div>
       <div class="col-md-6 col-lg-3">
-        <a href="{% url 'services' %}" class="doc-service-pill-card d-flex align-items-center gap-3">
-          <span class="doc-service-icon bg-warning-subtle text-warning"><i class="bi bi-clipboard2-pulse"></i></span>
-          <div>
-            <div class="fw-semibold text-dark small">Diagnostics &amp; Labs</div>
-            <div class="text-muted" style="font-size: 0.78rem;">Blood work, ECG &amp; imaging</div>
+        <a href="{% url 'services' %}" class="doc-service-pill-card doc-spotlight">
+          <span class="doc-service-icon bg-warning-subtle text-warning"><i class="bi bi-clipboard2-pulse-fill"></i></span>
+          <div class="flex-grow-1">
+            <div class="fw-bold small" style="color: var(--doc-heading);">Diagnostics &amp; Labs</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Blood panels, ECG &amp; imaging</div>
           </div>
+          <i class="bi bi-arrow-up-right text-muted"></i>
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Specialties Section -->
-<section class="doc-section bg-white">
+<!-- Specialties Interactive Bento Section -->
+<section class="doc-section">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 doc-reveal">
       <div>
-        <h2 class="doc-section-title">Browse by Specialty</h2>
+        <span class="doc-eyebrow">Departments</span>
+        <h2 class="doc-section-title">Browse by Clinical Specialty</h2>
         <p class="doc-section-subtitle mb-0">
-          Select a department to view available physicians, clinic addresses, and consultation fees.
+          Explore specialized medical units with transparent visit fees and live weekly availability.
         </p>
       </div>
-      <a href="{% url 'services' %}" class="small fw-semibold text-primary">All departments &rarr;</a>
+      <a href="{% url 'services' %}" class="btn btn-doc-outline btn-sm rounded-pill px-3 py-2">
+        All Departments <i class="bi bi-arrow-right ms-1"></i>
+      </a>
     </div>
 
-    <div class="row g-3">
+    <div class="row g-3 doc-reveal">
       {% for spec in specialties %}
         <div class="col-6 col-md-4 col-lg-3">
-          <a href="{% url 'doctors_list' %}?specialty={{ spec.id }}" class="doc-specialty-card">
+          <a href="{% url 'doctors_list' %}?specialty={{ spec.id }}" class="doc-specialty-card doc-spotlight">
             <div class="doc-specialty-circle">
               <i class="{{ spec.icon_class }}"></i>
             </div>
-            <h3 class="h6 fw-semibold mb-1">{{ spec.name }}</h3>
-            <span class="small text-muted">
+            <h3 class="h6 fw-bold mb-1">{{ spec.name }}</h3>
+            <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle font-mono-num" style="font-size: 0.72rem;">
               {{ spec.doctor_count }} specialist{{ spec.doctor_count|pluralize }}
             </span>
           </a>
@@ -155,60 +229,69 @@
   </div>
 </section>
 
-<!-- Featured Doctors -->
-<section class="doc-section">
+<!-- Featured Doctors with Instant Dynamic Filter -->
+<section class="doc-section doc-section-alt">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-4 gap-3 doc-reveal">
       <div>
-        <h2 class="doc-section-title">Recommended Doctors</h2>
+        <span class="doc-eyebrow">Top Rated Physicians</span>
+        <h2 class="doc-section-title">Recommended Specialists</h2>
         <p class="doc-section-subtitle mb-0">
-          Experienced specialists accepting appointments this week.
+          Filter specialists live below or open the full directory for detailed slot availability.
         </p>
       </div>
-      <a href="{% url 'doctors_list' %}" class="btn btn-doc-outline btn-sm rounded-2 px-3 py-2">
-        Browse All Doctors
+      <a href="{% url 'doctors_list' %}" class="btn btn-doc-primary btn-sm rounded-pill px-4 py-2 align-self-start align-self-lg-end">
+        Full Directory <i class="bi bi-arrow-right ms-1"></i>
       </a>
     </div>
 
-    <div class="row g-4">
+    <!-- Live Interactive Filter Pills -->
+    <div id="homeDoctorFilters" class="doc-filter-bar mb-4 doc-reveal">
+      <button type="button" class="doc-filter-pill active" data-specialty="all">All Specialists</button>
+      {% for spec in specialties|slice:":6" %}
+        <button type="button" class="doc-filter-pill" data-specialty="{{ spec.id }}">{{ spec.name }}</button>
+      {% endfor %}
+    </div>
+
+    <div id="homeDoctorGrid" class="row g-4 doc-reveal">
       {% for doc in featured_doctors %}
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="doc-doctor-card">
+        <div class="col-md-6 col-lg-4 col-xl-3 doc-doctor-col" data-specialty="{{ doc.specialty_id|default:'0' }}">
+          <div class="doc-doctor-card doc-spotlight">
             <div class="doc-doctor-media">
               <span class="doc-fee-badge">${{ doc.consultation_fee|floatformat:0 }} visit</span>
               {% if doc.is_available %}
-                <span class="doc-avail-badge bg-white text-success border border-success-subtle">
-                  Available
+                <span class="doc-avail-badge bg-success text-white">
+                  <span class="doc-pulse-dot bg-white me-1"></span>Available
                 </span>
               {% else %}
-                <span class="doc-avail-badge bg-white text-secondary border">Booked</span>
+                <span class="doc-avail-badge bg-secondary text-white">Booked</span>
               {% endif %}
               <img src="{% static doc.avatar_static %}" alt="{{ doc.full_name }}" />
             </div>
 
             <div class="p-3 d-flex flex-column flex-grow-1">
               <div class="d-flex align-items-center justify-content-between mb-1">
-                <span class="small fw-semibold text-primary">{{ doc.specialty.name|default:"General" }}</span>
-                <span class="doc-stars fw-semibold">
+                <span class="small fw-bold text-info">{{ doc.specialty.name|default:"General" }}</span>
+                <span class="doc-stars fw-bold font-mono-num">
                   <i class="bi bi-star-fill"></i> {{ doc.average_rating }}
                   <span class="text-muted fw-normal">({{ doc.review_count }})</span>
                 </span>
               </div>
 
               <h3 class="h6 fw-bold mb-1">
-                <a href="{% url 'doctor_detail' doc.pk %}" class="text-dark">{{ doc.full_name }}</a>
+                <a href="{% url 'doctor_detail' doc.pk %}" style="color: var(--doc-heading);">{{ doc.full_name }}</a>
                 <i class="bi bi-patch-check-fill doc-verified ms-1" title="Verified License"></i>
               </h3>
               <p class="small text-muted mb-2" style="font-size: 0.8rem;">{{ doc.qualification }}</p>
 
-              <div class="small text-secondary mb-3 mt-auto" style="font-size: 0.81rem;">
-                <div class="mb-1 text-truncate"><i class="bi bi-geo-alt me-1 text-muted"></i>{{ doc.clinic_name }}, {{ doc.city }}</div>
-                <div><i class="bi bi-clock me-1 text-muted"></i>{{ doc.available_days }} &middot; {{ doc.experience_years }} yrs exp</div>
+              <div class="small text-muted mb-3 mt-auto" style="font-size: 0.8rem;">
+                <div class="mb-1 text-truncate"><i class="bi bi-geo-alt me-1 text-info"></i>{{ doc.clinic_name }}, {{ doc.city }}</div>
+                <div><i class="bi bi-clock me-1 text-info"></i>{{ doc.available_days }} &middot; {{ doc.experience_years }} yrs exp</div>
               </div>
 
               <div class="d-flex gap-2">
-                <a href="{% url 'doctor_detail' doc.pk %}" class="btn btn-doc-outline btn-sm flex-fill rounded-2">Profile</a>
-                <a href="{% url 'book_appointment' doc.pk %}" class="btn btn-doc-primary btn-sm flex-fill rounded-2">Book Slot</a>
+                <a href="{% url 'doctor_detail' doc.pk %}" class="btn btn-doc-outline btn-sm flex-fill rounded-pill">Profile</a>
+                <a href="{% url 'book_appointment' doc.pk %}" class="btn btn-doc-primary btn-sm flex-fill rounded-pill">Book Slot</a>
               </div>
             </div>
           </div>
@@ -218,27 +301,37 @@
   </div>
 </section>
 
-<!-- Clinic Facilities Section -->
-<section class="doc-section bg-white border-top border-bottom">
+<!-- Clinic Facilities Interactive Split Showcase -->
+<section class="doc-section">
   <div class="container">
-    <div class="row align-items-center g-4 g-lg-5">
+    <div class="row align-items-center g-4 g-lg-5 doc-reveal">
       <div class="col-lg-5">
-        <img src="{% static 'images/blog-2.jpg' %}" alt="Telehealth video consultation and clinic care" class="doc-clinic-photo" />
+        <div class="doc-clinic-frame">
+          <img src="{% static 'images/blog-2.jpg' %}" alt="Telehealth video consultation and clinic care" class="doc-clinic-photo" />
+          <div class="doc-hero-hud doc-hero-hud-bottom">
+            <div>
+              <div class="fw-bold small">Integrated Diagnostic Hub</div>
+              <div class="text-info" style="font-size: 0.72rem;">Lab reports synced directly to Patient Portal</div>
+            </div>
+            <span class="badge rounded-pill bg-info text-dark fw-bold">Same-Day</span>
+          </div>
+        </div>
       </div>
 
       <div class="col-lg-7">
-        <h2 class="doc-section-title">In-Clinic Care &amp; Diagnostic Facilities</h2>
+        <span class="doc-eyebrow">Connected Care Infrastructure</span>
+        <h2 class="doc-section-title">In-Clinic Precision &amp; Digital Follow-Ups</h2>
         <p class="doc-section-subtitle mb-4">
-          Partner clinics provide diagnostic lab testing, outpatient procedures, and on-site prescription pickup under one roof.
+          Every partner clinic unites rapid diagnostics, sterile outpatient suites, and online prescription management under one roof.
         </p>
         <div class="row g-3">
           {% for feat in clinic_features %}
             <div class="col-sm-6 col-md-4">
-              <div class="doc-feature-tile">
+              <div class="doc-feature-tile doc-spotlight">
                 <div class="doc-feature-tile-icon">
                   <i class="bi {{ feat.icon }}"></i>
                 </div>
-                <h3 class="h6 fw-semibold mb-1" style="font-size: 0.9rem;">{{ feat.title }}</h3>
+                <h3 class="h6 fw-bold mb-1" style="font-size: 0.92rem;">{{ feat.title }}</h3>
                 <p class="small text-muted mb-0" style="font-size: 0.8rem;">{{ feat.desc }}</p>
               </div>
             </div>
@@ -250,27 +343,35 @@
 </section>
 
 <!-- Patient Reviews -->
-<section class="doc-section">
+<section class="doc-section doc-section-alt">
   <div class="container">
-    <div class="mb-4">
-      <h2 class="doc-section-title">Patient Feedback</h2>
-      <p class="doc-section-subtitle mb-0">Verified notes from recent clinic and video visits.</p>
+    <div class="mb-4 doc-reveal">
+      <span class="doc-eyebrow">Patient Stories</span>
+      <h2 class="doc-section-title">Trusted by Patients Nationwide</h2>
+      <p class="doc-section-subtitle mb-0">Verified feedback from recent clinic visits and telehealth follow-ups.</p>
     </div>
-    <div class="row g-4">
+
+    <div class="row g-4 doc-reveal">
       {% for item in testimonials %}
         <div class="col-lg-4">
-          <div class="doc-card p-4 h-100 d-flex flex-column">
-            <div class="doc-stars mb-2">
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
-              <i class="bi bi-star-fill"></i>
+          <div class="doc-card doc-spotlight p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="doc-stars">
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <i class="bi bi-quote fs-3 text-info opacity-50"></i>
             </div>
-            <p class="text-secondary small flex-grow-1 mb-3">&ldquo;{{ item.quote }}&rdquo;</p>
-            <div class="pt-3 border-top">
-              <div class="fw-semibold small text-dark">{{ item.name }}</div>
-              <div class="text-muted" style="font-size: 0.78rem;">{{ item.treatment }} &middot; {{ item.city }}</div>
+            <p class="small flex-grow-1 mb-4" style="line-height: 1.7;">&ldquo;{{ item.quote }}&rdquo;</p>
+            <div class="pt-3 border-top d-flex align-items-center justify-content-between">
+              <div>
+                <div class="fw-bold small" style="color: var(--doc-heading);">{{ item.name }}</div>
+                <div class="text-muted" style="font-size: 0.76rem;">{{ item.treatment }} &middot; {{ item.city }}</div>
+              </div>
+              <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle" style="font-size: 0.7rem;">Verified</span>
             </div>
           </div>
         </div>
@@ -280,33 +381,38 @@
 </section>
 
 <!-- Health Guides / Blog -->
-<section class="doc-section bg-white border-top">
+<section class="doc-section">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3 doc-reveal">
       <div>
+        <span class="doc-eyebrow">Medical Insights</span>
         <h2 class="doc-section-title">Health Guides &amp; Clinic Notes</h2>
-        <p class="doc-section-subtitle mb-0">Practical advice written by our participating doctors.</p>
+        <p class="doc-section-subtitle mb-0">Evidence-based articles authored by our participating physicians.</p>
       </div>
-      <a href="{% url 'blog_list' %}" class="small fw-semibold text-primary">View all articles &rarr;</a>
+      <a href="{% url 'blog_list' %}" class="btn btn-doc-outline btn-sm rounded-pill px-3 py-2">
+        All Articles <i class="bi bi-arrow-right ms-1"></i>
+      </a>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-4 doc-reveal">
       {% for post in blogs %}
         <div class="col-md-6 col-lg-4">
-          <div class="doc-blog-card d-flex flex-column">
-            <img src="{% static post.image_static %}" alt="{{ post.title }}" class="doc-blog-thumb" />
+          <div class="doc-blog-card doc-spotlight d-flex flex-column">
+            <div class="overflow-hidden">
+              <img src="{% static post.image_static %}" alt="{{ post.title }}" class="doc-blog-thumb" />
+            </div>
             <div class="p-3 p-md-4 d-flex flex-column flex-grow-1">
               <div class="d-flex justify-content-between align-items-center small text-muted mb-2" style="font-size: 0.78rem;">
-                <span class="fw-semibold text-primary">{{ post.category }}</span>
-                <span>{{ post.published_at|date:"M d, Y" }}</span>
+                <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle">{{ post.category }}</span>
+                <span>{{ post.published_at|date:"M d, Y" }} &middot; {{ post.read_minutes }} min read</span>
               </div>
               <h3 class="h6 fw-bold mb-2">
-                <a href="{% url 'blog_detail' post.slug %}" class="text-dark">{{ post.title }}</a>
+                <a href="{% url 'blog_detail' post.slug %}" style="color: var(--doc-heading);">{{ post.title }}</a>
               </h3>
               <p class="small text-muted flex-grow-1 mb-3">{{ post.excerpt|truncatewords:20 }}</p>
               <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
-                <span class="text-secondary">{{ post.author_name }}</span>
-                <a href="{% url 'blog_detail' post.slug %}" class="fw-semibold text-primary">Read &rarr;</a>
+                <span class="text-muted">{{ post.author_name }}</span>
+                <a href="{% url 'blog_detail' post.slug %}" class="fw-bold text-info">Read Article &rarr;</a>
               </div>
             </div>
           </div>
@@ -316,28 +422,33 @@
   </div>
 </section>
 
-<!-- FAQ Section -->
-<section class="doc-section border-top">
+<!-- FAQ & Clinic Partner CTA -->
+<section class="doc-section doc-section-alt">
   <div class="container">
-    <div class="row g-4 g-lg-5 align-items-start">
+    <div class="row g-4 g-lg-5 align-items-start doc-reveal">
       <div class="col-lg-5">
+        <span class="doc-eyebrow">Support &amp; Onboarding</span>
         <h2 class="doc-section-title">Common Questions</h2>
         <p class="text-muted small mb-4">
-          Answers about clinic scheduling, online video visits, and queue serials.
+          Everything you need to know about clinic bookings, video visits, and live serial tracking.
         </p>
-        <div class="doc-card p-4">
-          <h3 class="h6 fw-bold mb-2">Practice with Doccure</h3>
+
+        <div class="doc-cta-banner p-4">
+          <span class="badge rounded-pill bg-info-subtle text-info border border-info-subtle mb-2">For Clinics &amp; Doctors</span>
+          <h3 class="h5 fw-bold mb-2">Practice with Doccure</h3>
           <p class="small text-muted mb-3">
-            Doctors and clinics can create a provider account to manage daily bookings, clinic hours, and patient notes.
+            Launch a smart doctor portal to manage live patient queues, digital visit notes, and clinic schedules.
           </p>
-          <a href="{% url 'signup' %}" class="btn btn-doc-primary btn-sm rounded-2 px-3">Register a Clinic</a>
+          <a href="{% url 'signup' %}" class="btn btn-doc-primary btn-sm rounded-pill px-4 py-2">
+            Register Your Clinic <i class="bi bi-arrow-right ms-1"></i>
+          </a>
         </div>
       </div>
 
       <div class="col-lg-7">
         <div class="accordion" id="homeFaqAccordion">
           {% for item in faqs %}
-            <div class="accordion-item border rounded-2 mb-2 overflow-hidden">
+            <div class="accordion-item border rounded-3 mb-3 overflow-hidden">
               <h2 class="accordion-header">
                 <button class="accordion-button {% if not forloop.first %}collapsed{% endif %} fw-semibold small py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.counter }}">
                   {{ item.q }}
